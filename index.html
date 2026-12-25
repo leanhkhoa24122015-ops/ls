@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub 6 - Ôn tập học kì I</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --primary:#6558e8;
+  --primary2:#897cf7;
+  --bg:#f5f6fc;
+  --card:#ffffff;
+  --text:#20243a;
+  --muted:#777d95;
+  --border:#e8e9f2;
+  --green:#159b70;
+  --red:#e65368;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Be Vietnam Pro',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(120deg,#5146ce,#8374f5);
+  color:white;
+  padding:28px 6%;
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo{font-size:24px;font-weight:800}
+.logo span{color:#ffe58c}
+.header-tag{
+  background:#ffffff25;
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:13px;
+}
+.hero{
+  max-width:1200px;
+  margin:30px auto 0;
+  padding:0 6%;
+}
+.hero h1{font-size:clamp(27px,4vw,40px);margin:0 0 10px}
+.hero p{opacity:.88;margin:0;line-height:1.7}
+main{
+  max-width:1200px;
+  margin:25px auto;
+  padding:0 6%;
+}
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-bottom:22px;
+}
+.subject-card{
+  background:white;
+  border:2px solid transparent;
+  padding:20px;
+  border-radius:18px;
+  display:flex;
+  gap:15px;
+  align-items:center;
+  text-align:left;
+  transition:.2s;
+}
+.subject-card.active{
+  border-color:var(--primary);
+  box-shadow:0 8px 25px #6558e81c;
+}
+.subject-icon{
+  width:54px;height:54px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  font-size:27px;
+  background:#eeedff;
+}
+.subject-card h3{margin:0 0 5px}
+.subject-card p{margin:0;color:var(--muted);font-size:13px}
+.tabs{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:white;
+  padding:8px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+.tab{
+  border:0;background:transparent;
+  padding:12px 18px;
+  border-radius:10px;
+  white-space:nowrap;
+  color:var(--muted);
+  font-weight:700;
+}
+.tab.active{background:#eeedff;color:var(--primary)}
+.page{display:none}
+.page.active{display:block}
+.panel{
+  background:white;
+  padding:25px;
+  border-radius:19px;
+  border:1px solid var(--border);
+  margin-bottom:18px;
+}
+.panel h2{margin:0 0 15px;font-size:22px}
+.panel h3{margin:20px 0 10px}
+.muted{color:var(--muted);line-height:1.7}
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.stat{
+  background:#f7f6ff;
+  border-radius:14px;
+  padding:18px;
+}
+.stat strong{font-size:25px;color:var(--primary)}
+.stat div{font-size:13px;color:var(--muted);margin-top:5px}
+table{width:100%;border-collapse:collapse}
+th,td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+th{background:#f7f7fc}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.field input,.field select{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#fff;
+  outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--primary)}
+.field small{display:block;color:var(--muted);margin-top:6px}
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:13px 19px;
+  font-weight:700;
+  background:var(--primary);
+  color:white;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn.secondary{background:#eeedff;color:var(--primary)}
+.btn.gray{background:#eef0f5;color:#444b60}
+.btn.red{background:#fff0f2;color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.notice{
+  padding:13px 15px;
+  background:#f1f0ff;
+  border-radius:12px;
+  color:#5146ce;
+  font-size:13px;
+  line-height:1.7;
+  margin:15px 0;
+}
+.question{
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+}
+.question:last-child{border:0}
+.q-head{
+  display:flex;justify-content:space-between;
+  gap:12px;align-items:center;margin-bottom:12px;
+}
+.q-number{font-weight:800}
+.q-type{
+  font-size:11px;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#eeedff;color:var(--primary);
+}
+.q-content{font-weight:600;line-height:1.7;margin-bottom:13px}
+.option{
+  display:flex;align-items:flex-start;gap:10px;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:10px;
+  margin:8px 0;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1.6;
+}
+.option:hover{border-color:var(--primary);background:#faf9ff}
+.option input{margin-top:4px;accent-color:var(--primary)}
+.option.correct{border-color:var(--green);background:#effbf6}
+.option.wrong{border-color:var(--red);background:#fff2f3}
+.explanation{
+  display:none;
+  margin-top:10px;
+  padding:12px;
+  border-radius:10px;
+  background:#f5f7fb;
+  font-size:13px;
+  line-height:1.7;
+}
+.explanation.show{display:block}
+.timer{
+  position:sticky;top:8px;z-index:5;
+  background:#252343;color:white;
+  border-radius:13px;padding:13px 18px;
+  display:flex;justify-content:space-between;
+  margin-bottom:15px;font-weight:700;
+}
+.timer.warning{background:#b94353}
+.result{
+  display:none;
+  text-align:center;
+  padding:25px;
+  background:#f3f2ff;
+  border-radius:15px;
+  margin-top:20px;
+}
+.result.show{display:block}
+.score{font-size:42px;font-weight:800;color:var(--primary)}
+.progress{
+  height:9px;background:#e8e8f2;border-radius:20px;overflow:hidden;
+  margin-top:12px;
+}
+.progress span{
+  display:block;height:100%;background:var(--primary);width:0%;
+}
+footer{
+  text-align:center;padding:25px;color:var(--muted);font-size:13px;
+}
+@media(max-width:700px){
+  .header-inner{align-items:flex-start;flex-direction:column}
+  .subjects,.grid-2,.form-grid{grid-template-columns:1fr}
+  .panel{padding:18px}
+  .hero{margin-top:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Study<span>Hub</span> 6</div>
+    <div class="header-tag">📚 Ôn tập cuối học kì I</div>
+  </div>
+  <div class="hero">
+    <h1>Chinh phục kiến thức lớp 6</h1>
+    <p>Hệ thống ôn tập KHTN và Lịch sử với kiến thức trọng tâm, câu hỏi luyện tập và đề thi tự chọn.</p>
+  </div>
+</header>
+
+<main>
+  <div class="subjects">
+    <button class="subject-card active" id="subject-khtn" onclick="switchSubject('khtn')">
+      <div class="subject-icon">🔬</div>
+      <div><h3>Khoa học tự nhiên 6</h3><p>Kiến thức khoa học và bài tập</p></div>
+    </button>
+    <button class="subject-card" id="subject-history" onclick="switchSubject('history')">
+      <div class="subject-icon">🏛️</div>
+      <div><h3>Lịch sử 6</h3><p>Thế giới cổ đại và Đông Nam Á</p></div>
+    </button>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showPage('overview',this)">🏠 Tổng quan</button>
+    <button class="tab" onclick="showPage('knowledge',this)">📖 Kiến thức</button>
+    <button class="tab" onclick="showPage('practice',this)">✍️ Luyện tập</button>
+    <button class="tab" onclick="showPage('exam',this)">📝 Luyện đề tự chọn</button>
+  </nav>
+
+  <section id="khtn-overview" class="page active">
+    <div class="panel">
+      <h2>🔬 Ôn tập Khoa học tự nhiên 6</h2>
+      <p class="muted">Hệ thống kiến thức và câu hỏi ôn tập cuối học kì I.</p>
+      <div class="grid-2">
+        <div class="stat"><strong>20</strong><div>Câu trắc nghiệm trong đề cương</div></div>
+        <div class="stat"><strong>3</strong><div>Nhóm câu hỏi đúng / sai</div></div>
+        <div class="stat"><strong>4</strong><div>Câu hỏi trả lời ngắn</div></div>
+        <div class="stat"><strong>8+</strong><div>Nội dung tự luận tham khảo</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>📌 Đáp án trắc nghiệm theo đề cương</h2>
+      <table>
+        <tr><th>Câu</th><th>1–5</th><th>6–10</th><th>11–15</th><th>16–20</th></tr>
+        <tr><td>Đáp án</td><td>A B A C D</td><td>B A C B C</td><td>B A C B B</td><td>B C A C C</td></tr>
+      </table>
+      <h3>Đúng / Sai</h3>
+      <p class="muted">Nhóm 1: Đ – Đ – S – Đ</p>
+      <p class="muted">Nhóm 2: Đ – Đ – S – Đ</p>
+      <p class="muted">Nhóm 3: Đ – S – Đ – S</p>
+    </div>
+  </section>
+
+  <section id="khtn-knowledge" class="page">
+    <div class="panel">
+      <h2>📖 Kiến thức trọng tâm KHTN 6</h2>
+      <h3>1. Tế bào</h3>
+      <p class="muted">Tế bào là đơn vị cấu tạo và chức năng cơ bản của cơ thể sống. Tế bào lớn lên và phân chia tạo ra tế bào mới.</p>
+      <h3>2. Cơ thể đơn bào và đa bào</h3>
+      <p class="muted">Cơ thể đơn bào chỉ gồm một tế bào. Cơ thể đa bào gồm nhiều tế bào, có sự phân hóa và phối hợp hoạt động.</p>
+      <h3>3. Các cấp tổ chức của cơ thể đa bào</h3>
+      <p class="muted"><b>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.</b></p>
+      <h3>4. Phân loại sinh vật</h3>
+      <p class="muted">Các bậc phân loại từ nhỏ đến lớn: Loài → Chi → Họ → Bộ → Lớp → Ngành → Giới.</p>
+      <h3>5. Khóa lưỡng phân</h3>
+      <p class="muted">Khóa lưỡng phân là cách phân loại sinh vật dựa trên các đặc điểm đối lập theo từng cặp.</p>
+      <h3>6. Vi khuẩn</h3>
+      <p class="muted">Vi khuẩn là sinh vật nhân sơ, thường có cấu tạo đơn bào. Một số có ích trong chế biến thực phẩm, phân hủy chất hữu cơ; một số gây bệnh.</p>
+    </div>
+  </section>
+
+  <section id="khtn-practice" class="page">
+    <div class="panel">
+      <h2>✍️ Luyện tập KHTN 6</h2>
+      <p class="muted">Làm thử các câu hỏi ngắn dưới đây. Muốn tạo một đề riêng, hãy vào mục Luyện đề tự chọn.</p>
+      <div id="practice-khtn"></div>
+      <button class="btn" onclick="gradePractice('khtn')">Chấm bài</button>
+      <button class="btn secondary" onclick="resetPractice('khtn')">Làm lại</button>
+      <div id="practice-result-khtn" class="notice" style="display:none"></div>
+    </div>
+  </section>
+
+  <section id="khtn-exam" class="page">
+    <div class="panel">
+      <h2>📝 Tạo đề KHTN 6</h2>
+      <p class="muted">Tự chọn cấu hình đề thi theo khả năng và thời gian ôn tập.</p>
+      <div class="notice">Câu chính: câu hỏi trọng tâm bám sát nội dung đề cương. Câu tự tạo: câu hỏi mới được biên soạn để mở rộng luyện tập.</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Độ khó</label>
+          <select id="difficulty-khtn">
+            <option value="all">Hỗn hợp tất cả mức độ</option>
+            <option value="easy">Dễ</option>
+            <option value="medium">Trung bình</option>
+            <option value="hard">Khó</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tổng số câu</label>
+          <input type="number" id="total-khtn" min="1" max="24" value="10">
+        </div>
+        <div class="field">
+          <label>Số câu tự tạo</label>
+          <input type="number" id="custom-khtn" min="0" max="12" value="5">
+        </div>
+        <div class="field">
+          <label>Số câu chính</label>
+          <input type="number" id="main-khtn" min="0" max="12" value="5">
+        </div>
+        <div class="field">
+          <label>Thời gian làm bài (phút)</label>
+          <input type="number" id="minutes-khtn" min="1" max="180" value="15">
+        </div>
+      </div>
+      <div id="config-message-khtn" class="notice">Tổng số câu = câu tự tạo + câu chính.</div>
+      <div class="actions">
+        <button class="btn" onclick="createExam('khtn')">✨ Tạo đề ngay</button>
+        <button class="btn secondary" onclick="setDefault('khtn')">Khôi phục mặc định</button>
+      </div>
+    </div>
+    <div id="exam-area-khtn"></div>
+  </section>
+
+  <section id="history-overview" class="page">
+    <div class="panel">
+      <h2>🏛️ Ôn tập Lịch sử 6</h2>
+      <p class="muted">Các nền văn minh cổ đại và những thành tựu văn hóa tiêu biểu.</p>
+      <div class="grid-2">
+        <div class="stat"><strong>25</strong><div>Câu trắc nghiệm theo đề cương</div></div>
+        <div class="stat"><strong>4</strong><div>Câu hỏi tự luận trọng tâm</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>📌 Đáp án trắc nghiệm theo đề cương</h2>
+      <table>
+        <tr><th>Câu</th><th>1–5</th><th>6–10</th><th>11–15</th><th>16–20</th><th>21–25</th></tr>
+        <tr><td>Đáp án</td><td>D A B A B</td><td>B C B D A</td><td>A B C D D</td><td>D C C A A</td><td>D C C C D</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="history-knowledge" class="page">
+    <div class="panel">
+      <h2>📖 Kiến thức trọng tâm Lịch sử 6</h2>
+      <h3>1. Ai Cập cổ đại</h3>
+      <p class="muted">Hình thành ở lưu vực sông Nile, có nền nông nghiệp phát triển và nhiều thành tựu về kiến trúc, toán học, chữ viết.</p>
+      <h3>2. Lưỡng Hà cổ đại</h3>
+      <p class="muted">Hình thành giữa hai con sông Ti-grơ và Ơ-phơ-rát. Cư dân có hệ đếm lấy 60 làm cơ sở.</p>
+      <h3>3. Ấn Độ cổ đại</h3>
+      <p class="muted">Nằm ở Nam Á, gắn với lưu vực sông Ấn và sông Hằng. Xã hội cổ đại có chế độ đẳng cấp.</p>
+      <h3>4. Trung Quốc cổ đại</h3>
+      <p class="muted">Có các thành tựu về chữ viết, sử học, y học và kiến trúc. Vạn Lý Trường Thành là công trình nổi tiếng.</p>
+      <h3>5. Hy Lạp và La Mã cổ đại</h3>
+      <p class="muted">Kinh tế thủ công nghiệp và thương nghiệp phát triển. Có nhiều thành tựu về khoa học, kiến trúc, luật pháp.</p>
+      <h3>6. Đông Nam Á cổ đại</h3>
+      <p class="muted">Khí hậu nhiệt đới gió mùa thuận lợi cho trồng lúa nước. Vị trí giao thương đường biển giúp khu vực phát triển kinh tế và văn hóa.</p>
+    </div>
+  </section>
+
+  <section id="history-practice" class="page">
+    <div class="panel">
+      <h2>✍️ Luyện tập Lịch sử 6</h2>
+      <div id="practice-history"></div>
+      <button class="btn" onclick="gradePractice('history')">Chấm bài</button>
+      <button class="btn secondary" onclick="resetPractice('history')">Làm lại</button>
+      <div id="practice-result-history" class="notice" style="display:none"></div>
+    </div>
+  </section>
+
+  <section id="history-exam" class="page">
+    <div class="panel">
+      <h2>📝 Tạo đề Lịch sử 6</h2>
+      <p class="muted">Tự chọn số câu, độ khó, thời gian và nguồn câu hỏi.</p>
+      <div class="notice">Câu chính bám sát đề cương Lịch sử 6. Câu tự tạo là câu hỏi mới được biên soạn theo cùng chủ đề.</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Độ khó</label>
+          <select id="difficulty-history">
+            <option value="all">Hỗn hợp tất cả mức độ</option>
+            <option value="easy">Dễ</option>
+            <option value="medium">Trung bình</option>
+            <option value="hard">Khó</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tổng số câu</label>
+          <input type="number" id="total-history" min="1" max="24" value="10">
+        </div>
+        <div class="field">
+          <label>Số câu tự tạo</label>
+          <input type="number" id="custom-history" min="0" max="12" value="5">
+        </div>
+        <div class="field">
+          <label>Số câu chính</label>
+          <input type="number" id="main-history" min="0" max="12" value="5">
+        </div>
+        <div class="field">
+          <label>Thời gian làm bài (phút)</label>
+          <input type="number" id="minutes-history" min="1" max="180" value="15">
+        </div>
+      </div>
+      <div id="config-message-history" class="notice">Tổng số câu = câu tự tạo + câu chính.</div>
+      <div class="actions">
+        <button class="btn" onclick="createExam('history')">✨ Tạo đề ngay</button>
+        <button class="btn secondary" onclick="setDefault('history')">Khôi phục mặc định</button>
+      </div>
+    </div>
+    <div id="exam-area-history"></div>
+  </section>
+</main>
+
+<footer>StudyHub 6 · Hệ thống ôn tập và luyện đề học kì I</footer>
+
+<script>
+let currentSubject='khtn';
+let currentPage='overview';
+let examTimers={};
+let examData={};
+let practiceAnswers={khtn:{},history:{}};
+
+const questions={
+khtn:{
+main:[
+{q:"Tế bào là gì?",o:["Đơn vị cấu tạo và chức năng cơ bản của cơ thể sống","Một cơ quan của cơ thể","Một hệ cơ quan","Một loại mô"],a:0,d:"easy",e:"Tế bào là đơn vị cấu tạo và chức năng cơ bản của cơ thể sống."},
+{q:"Tế bào lớn lên và phân chia có ý nghĩa gì?",o:["Giúp cơ thể sinh trưởng và thay thế tế bào","Làm cơ thể ngừng phát triển","Làm mất khả năng sống","Chỉ tạo ra chất dinh dưỡng"],a:0,d:"easy",e:"Sự lớn lên và phân chia của tế bào giúp cơ thể sinh trưởng."},
+{q:"Cơ thể đơn bào được cấu tạo từ bao nhiêu tế bào?",o:["Một tế bào","Hai tế bào","Nhiều tế bào","Không có tế bào"],a:0,d:"easy",e:"Cơ thể đơn bào chỉ gồm một tế bào."},
+{q:"Thứ tự đúng các cấp tổ chức của cơ thể đa bào là gì?",o:["Tế bào – Mô – Cơ quan – Hệ cơ quan – Cơ thể","Mô – Tế bào – Cơ thể – Cơ quan","Cơ quan – Mô – Tế bào – Cơ thể","Tế bào – Cơ quan – Mô – Cơ thể"],a:0,d:"medium",e:"Thứ tự đúng là tế bào, mô, cơ quan, hệ cơ quan, cơ thể."},
+{q:"Bậc phân loại nào nhỏ nhất trong các bậc sau?",o:["Loài","Họ","Bộ","Giới"],a:0,d:"easy",e:"Loài là bậc phân loại cơ bản và nhỏ nhất."},
+{q:"Khóa lưỡng phân thường sử dụng cách nào?",o:["Chia sinh vật thành hai nhóm dựa trên đặc điểm đối lập","Chia thành ba nhóm bất kì","Chỉ dựa vào màu sắc","Chỉ dựa vào kích thước"],a:0,d:"medium",e:"Khóa lưỡng phân phân chia sinh vật theo từng cặp đặc điểm đối lập."},
+{q:"Vi khuẩn thuộc nhóm sinh vật nào?",o:["Sinh vật nhân sơ","Sinh vật nhân thực đa bào","Động vật","Thực vật"],a:0,d:"easy",e:"Vi khuẩn là sinh vật nhân sơ."},
+{q:"Hình thức sinh sản phổ biến của vi khuẩn là gì?",o:["Phân đôi","Đẻ con","Nảy mầm từ hạt","Thụ phấn"],a:0,d:"medium",e:"Vi khuẩn thường sinh sản bằng cách phân đôi."},
+{q:"Bậc phân loại đứng ngay trên loài là gì?",o:["Chi","Họ","Bộ","Lớp"],a:0,d:"medium",e:"Thứ tự từ nhỏ lên lớn là loài, chi, họ, bộ, lớp, ngành, giới."},
+{q:"Điều nào sau đây đúng về cơ thể đa bào?",o:["Gồm nhiều tế bào có sự phối hợp hoạt động","Chỉ có một tế bào","Không có mô","Không có cơ quan"],a:0,d:"easy",e:"Cơ thể đa bào gồm nhiều tế bào, có sự phân hóa và phối hợp."},
+{q:"Một số vi khuẩn có ích trong tự nhiên vì chúng có thể:",o:["Phân hủy xác sinh vật và chất hữu cơ","Tạo ra ánh sáng Mặt Trời","Làm biến mất nước","Ngăn mọi sinh vật sinh trưởng"],a:0,d:"medium",e:"Nhiều vi khuẩn tham gia phân hủy chất hữu cơ, góp phần tuần hoàn vật chất."},
+{q:"Để hạn chế bệnh do vi khuẩn gây ra, chúng ta nên:",o:["Giữ vệ sinh cá nhân và ăn uống hợp vệ sinh","Dùng chung đồ cá nhân","Không rửa tay","Ăn thực phẩm ôi thiu"],a:0,d:"easy",e:"Giữ vệ sinh và ăn uống an toàn giúp hạn chế nguy cơ nhiễm khuẩn."}
+],
+custom:[
+{q:"Một nhóm tế bào giống nhau cùng thực hiện một chức năng tạo thành:",o:["Mô","Cơ thể","Hệ cơ quan","Loài"],a:0,d:"easy",e:"Nhiều tế bào tương tự cùng thực hiện chức năng tạo thành mô."},
+{q:"Cơ quan được cấu tạo chủ yếu từ:",o:["Nhiều loại mô","Một cá thể","Một hệ cơ quan","Nhiều loài"],a:0,d:"medium",e:"Cơ quan gồm nhiều mô phối hợp thực hiện chức năng nhất định."},
+{q:"Sinh vật nào sau đây là cơ thể đơn bào?",o:["Trùng roi","Con mèo","Cây lúa","Con cá"],a:0,d:"easy",e:"Trùng roi là sinh vật đơn bào."},
+{q:"Đặc điểm nào thường có ở tế bào nhân sơ?",o:["Chưa có nhân hoàn chỉnh","Có nhân được bao bọc bởi màng nhân","Luôn có nhiều nhân","Không có vật chất di truyền"],a:0,d:"hard",e:"Tế bào nhân sơ chưa có nhân hoàn chỉnh và không có màng nhân."},
+{q:"Vì sao cần phân loại sinh vật?",o:["Giúp nhận biết và nghiên cứu sinh vật thuận lợi hơn","Để làm sinh vật thay đổi đặc điểm","Để giảm số lượng sinh vật","Để tạo ra loài mới"],a:0,d:"medium",e:"Phân loại giúp sắp xếp, nhận biết và nghiên cứu sinh vật có hệ thống."},
+{q:"Khi xây dựng khóa lưỡng phân, đặc điểm được chọn nên:",o:["Rõ ràng và có thể phân biệt hai nhóm","Mơ hồ và khó quan sát","Giống nhau ở mọi sinh vật","Không liên quan đến sinh vật"],a:0,d:"hard",e:"Đặc điểm cần rõ ràng, dễ nhận biết và chia được thành hai nhóm."},
+{q:"Vi khuẩn có thể sống ở đâu?",o:["Nhiều môi trường khác nhau","Chỉ trong nước biển","Chỉ trong đất khô","Chỉ trong cơ thể người"],a:0,d:"medium",e:"Vi khuẩn phân bố rộng trong đất, nước, không khí và cơ thể sinh vật."},
+{q:"Việc bảo quản thức ăn đúng cách giúp:",o:["Hạn chế sự phát triển của vi sinh vật gây hại","Làm thức ăn luôn tăng vi khuẩn","Làm thực phẩm tự tạo chất dinh dưỡng","Không có tác dụng gì"],a:0,d:"easy",e:"Bảo quản đúng cách giúp hạn chế vi sinh vật gây hư hỏng thực phẩm."},
+{q:"Một tế bào phân chia thành hai tế bào con. Hiện tượng này góp phần vào:",o:["Tăng số lượng tế bào","Giảm số lượng tế bào","Làm tế bào biến mất","Ngăn cơ thể lớn lên"],a:0,d:"easy",e:"Phân chia tế bào làm tăng số lượng tế bào."},
+{q:"Điểm khác nhau cơ bản giữa cơ thể đơn bào và đa bào là:",o:["Số lượng tế bào cấu tạo cơ thể","Màu sắc cơ thể","Nơi sống","Kích thước luôn luôn lớn hơn"],a:0,d:"medium",e:"Đơn bào gồm một tế bào, đa bào gồm nhiều tế bào."},
+{q:"Tế bào thực vật thường có cấu trúc nào mà tế bào động vật không có?",o:["Thành tế bào cellulose","Màng tế bào","Tế bào chất","Vật chất di truyền"],a:0,d:"hard",e:"Tế bào thực vật có thành tế bào bằng cellulose."},
+{q:"Không phải tế bào thực vật nào cũng có lục lạp vì:",o:["Một số tế bào như tế bào rễ không thực hiện quang hợp","Tất cả tế bào đều là tế bào động vật","Lục lạp chỉ có ở vi khuẩn","Tế bào rễ không có màng"],a:0,d:"hard",e:"Tế bào rễ thường không có lục lạp vì không thực hiện quang hợp."}
+]
+},
+history:{
+main:[
+{q:"Hệ đếm lấy số 60 làm cơ sở là thành tựu của cư dân nào?",o:["Lưỡng Hà cổ đại","Ai Cập cổ đại","Ấn Độ cổ đại","Trung Quốc cổ đại"],a:0,d:"easy",e:"Cư dân Lưỡng Hà có hệ đếm lấy 60 làm cơ sở."},
+{q:"Nền văn minh Ai Cập cổ đại hình thành bên dòng sông nào?",o:["Sông Nile","Sông Hằng","Sông Hoàng Hà","Sông Ti-grơ"],a:0,d:"easy",e:"Ai Cập cổ đại hình thành ở lưu vực sông Nile."},
+{q:"Lưỡng Hà nằm giữa hai con sông nào?",o:["Ti-grơ và Ơ-phơ-rát","Nile và Hằng","Ấn và Hằng","Hoàng Hà và Trường Giang"],a:0,d:"easy",e:"Lưỡng Hà nằm giữa hai sông Ti-grơ và Ơ-phơ-rát."},
+{q:"Ấn Độ cổ đại nằm ở khu vực nào?",o:["Nam Á","Đông Á","Tây Âu","Bắc Phi"],a:0,d:"easy",e:"Ấn Độ cổ đại hình thành ở khu vực Nam Á."},
+{q:"Hai con sông gắn liền với nền văn minh Ấn Độ cổ đại là:",o:["Sông Ấn và sông Hằng","Sông Nile và sông Hằng","Sông Ti-grơ và Ơ-phơ-rát","Sông Hoàng Hà và Trường Giang"],a:0,d:"easy",e:"Văn minh Ấn Độ gắn với lưu vực sông Ấn và sông Hằng."},
+{q:"Tầng lớp đứng đầu trong chế độ đẳng cấp ở Ấn Độ cổ đại là:",o:["Bà-la-môn","Va-si-a","Su-đra","Ksa-tri-a"],a:0,d:"medium",e:"Bà-la-môn là tầng lớp đứng đầu trong chế độ đẳng cấp."},
+{q:"Chữ viết cổ của người Trung Quốc được tìm thấy trên:",o:["Mai rùa và xương thú","Giấy hiện đại","Đá cẩm thạch","Vải lụa"],a:0,d:"medium",e:"Chữ giáp cốt được khắc trên mai rùa và xương thú."},
+{q:"Tác phẩm sử học nổi tiếng của Trung Quốc cổ đại là:",o:["Sử kí","Đại Việt sử kí","Iliad","Luật La Mã"],a:0,d:"medium",e:"Sử kí là tác phẩm sử học nổi tiếng của Tư Mã Thiên."},
+{q:"Ai là thầy thuốc nổi tiếng của Trung Quốc cổ đại?",o:["Hoa Đà","Hê-rô-đốt","A-ri-xtốt","Pi-ta-go"],a:0,d:"medium",e:"Hoa Đà là danh y nổi tiếng của Trung Quốc cổ đại."},
+{q:"Công trình kiến trúc nổi tiếng của Trung Quốc là:",o:["Vạn Lý Trường Thành","Đấu trường Colosseum","Kim tự tháp Giza","Đền Parthenon"],a:0,d:"easy",e:"Vạn Lý Trường Thành là công trình nổi tiếng của Trung Quốc."},
+{q:"Kinh tế Hy Lạp và La Mã cổ đại phát triển mạnh về:",o:["Thủ công nghiệp và thương nghiệp","Săn bắt và hái lượm","Chăn nuôi du mục בלבד","Trồng lúa nước בלבד"],a:0,d:"medium",e:"Thủ công nghiệp và thương nghiệp phát triển mạnh ở Hy Lạp, La Mã."},
+{q:"La Mã cổ đại hình thành trên bán đảo nào?",o:["I-ta-li-a","Ban-căng","A-ráp","Ấn Độ"],a:0,d:"easy",e:"La Mã cổ đại hình thành trên bán đảo I-ta-li-a."}
+],
+custom:[
+{q:"Điều kiện tự nhiên quan trọng góp phần hình thành các nền văn minh phương Đông cổ đại là:",o:["Lưu vực các dòng sông lớn","Vùng núi băng giá","Sa mạc không có nước","Các đảo xa bờ"],a:0,d:"medium",e:"Các dòng sông lớn cung cấp nước, phù sa và thuận lợi cho nông nghiệp."},
+{q:"Người Ai Cập cổ đại nổi tiếng với công trình nào?",o:["Kim tự tháp","Vạn Lý Trường Thành","Đấu trường La Mã","Tháp Eiffel"],a:0,d:"easy",e:"Kim tự tháp là công trình kiến trúc tiêu biểu của Ai Cập cổ đại."},
+{q:"Chế độ đẳng cấp ở Ấn Độ cổ đại thể hiện điều gì?",o:["Sự phân chia xã hội thành các tầng lớp khác nhau","Mọi người có địa vị hoàn toàn giống nhau","Không có sự phân biệt xã hội","Chỉ phân chia theo nghề nghiệp tự chọn"],a:0,d:"medium",e:"Chế độ đẳng cấp phân chia xã hội thành các tầng lớp có địa vị khác nhau."},
+{q:"Biển nào có vai trò quan trọng đối với hoạt động giao thương của Hy Lạp và La Mã?",o:["Địa Trung Hải","Biển Đông","Biển Đỏ","Biển Baltic"],a:0,d:"medium",e:"Địa Trung Hải là tuyến giao thương quan trọng của thế giới cổ đại."},
+{q:"Thành tựu nào gắn với Hy Lạp cổ đại?",o:["Thế vận hội Olympic cổ đại","Chữ giáp cốt","Kim tự tháp Giza","Vạn Lý Trường Thành"],a:0,d:"easy",e:"Thế vận hội Olympic bắt nguồn từ Hy Lạp cổ đại."},
+{q:"Khí hậu Đông Nam Á có đặc điểm nổi bật nào?",o:["Nhiệt đới gió mùa","Hàn đới quanh năm","Khô lạnh quanh năm","Ôn đới lục địa"],a:0,d:"easy",e:"Đông Nam Á có khí hậu nhiệt đới gió mùa ở phần lớn khu vực."},
+{q:"Điều kiện nào thuận lợi cho nghề trồng lúa nước ở Đông Nam Á?",o:["Khí hậu nóng ẩm, mưa nhiều","Khí hậu băng giá","Thiếu nguồn nước","Đất luôn khô cằn"],a:0,d:"medium",e:"Khí hậu nóng ẩm và lượng mưa lớn thuận lợi cho trồng lúa nước."},
+{q:"Vương quốc Srivijaya nổi tiếng với hoạt động nào?",o:["Thương mại đường biển","Khai thác băng tuyết","Chăn nuôi tuần lộc","Săn bắt trong rừng lạnh"],a:0,d:"medium",e:"Srivijaya là một trung tâm thương mại hàng hải quan trọng."},
+{q:"Vị trí Đông Nam Á có ý nghĩa gì đối với giao thương?",o:["Nằm trên tuyến đường biển kết nối các khu vực","Bị tách biệt hoàn toàn với thế giới","Không có đường biển","Chỉ kết nối với một vùng duy nhất"],a:0,d:"medium",e:"Đông Nam Á nằm trên các tuyến giao thương nối Ấn Độ Dương và Thái Bình Dương."},
+{q:"Hoạt động buôn bán phát triển ở Đông Nam Á cổ đại đã góp phần:",o:["Thúc đẩy giao lưu kinh tế và văn hóa","Làm chấm dứt mọi hoạt động sản xuất","Ngăn cản giao lưu giữa các dân tộc","Làm khu vực không phát triển"],a:0,d:"easy",e:"Thương mại thúc đẩy giao lưu kinh tế, văn hóa giữa các khu vực."},
+{q:"Thành tựu nào sau đây thuộc văn minh La Mã?",o:["Luật La Mã","Chữ giáp cốt","Chế độ đẳng cấp Varna","Kim tự tháp"],a:0,d:"hard",e:"Luật La Mã có ảnh hưởng lâu dài đến hệ thống pháp luật nhiều nước."},
+{q:"Vì sao các thương nhân nước ngoài quan tâm đến Đông Nam Á cổ đại?",o:["Có nhiều sản vật quý và vị trí giao thương thuận lợi","Không có hoạt động buôn bán","Không có sản vật tự nhiên","Khu vực nằm ngoài tuyến hàng hải"],a:0,d:"hard",e:"Đông Nam Á có nhiều sản vật như hương liệu, lâm sản và vị trí hàng hải thuận lợi."}
+]
+}
+};
+
+const practiceQuestions={
+khtn:questions.khtn.main.slice(0,5),
+history:questions.history.main.slice(0,5)
+};
+
+function switchSubject(subject){
+ currentSubject=subject;
+ document.querySelectorAll('.subject-card').forEach(x=>x.classList.remove('active'));
+ document.getElementById('subject-'+subject).classList.add('active');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ const tabs=document.querySelectorAll('.tab');
+ tabs[0].classList.add('active');
+ showPage('overview',tabs[0]);
+}
+
+function showPage(page,button){
+ currentPage=page;
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ const target=document.getElementById(currentSubject+'-'+page);
+ if(target)target.classList.add('active');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ if(button)button.classList.add('active');
+ else{
+  const index={overview:0,knowledge:1,practice:2,exam:3}[page];
+  document.querySelectorAll('.tab')[index].classList.add('active');
+ }
+}
+
+function shuffle(arr){
+ const copy=[...arr];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
+}
+
+function setDefault(subject){
+ document.getElementById('difficulty-'+subject).value='all';
+ document.getElementById('total-'+subject).value=10;
+ document.getElementById('custom-'+subject).value=5;
+ document.getElementById('main-'+subject).value=5;
+ document.getElementById('minutes-'+subject).value=15;
+ updateConfig(subject);
+}
+
+function updateConfig(subject){
+ const total=Number(document.getElementById('total-'+subject).value);
+ const custom=Number(document.getElementById('custom-'+subject).value);
+ const main=Number(document.getElementById('main-'+subject).value);
+ const msg=document.getElementById('config-message-'+subject);
+ if(custom+main!==total){
+  msg.textContent=`⚠️ Hiện tại: ${custom} câu tự tạo + ${main} câu chính = ${custom+main} câu, chưa khớp tổng ${total} câu.`;
+  msg.style.background='#fff3e9';msg.style.color='#a65c19';
+ }else{
+  msg.textContent=`✓ Cấu hình hợp lệ: ${custom} câu tự tạo + ${main} câu chính = ${total} câu.`;
+  msg.style.background='#effbf6';msg.style.color='#13815e';
+ }
+}
+
+['khtn','history'].forEach(s=>{
+ ['total','custom','main'].forEach(k=>{
+  document.getElementById(k+'-'+s).addEventListener('input',()=>updateConfig(s));
+ });
+});
+
+function createExam(subject){
+ const total=Number(document.getElementById('total-'+subject).value);
+ const custom=Number(document.getElementById('custom-'+subject).value);
+ const main=Number(document.getElementById('main-'+subject).value);
+ const minutes=Number(document.getElementById('minutes-'+subject).value);
+ const difficulty=document.getElementById('difficulty-'+subject).value;
+ const area=document.getElementById('exam-area-'+subject);
+
+ if(!Number.isInteger(total)||!Number.isInteger(custom)||!Number.isInteger(main)||
+ total<1||total>24||custom<0||main<0||custom+main!==total){
+  alert('Vui lòng kiểm tra số câu. Tổng số câu phải bằng số câu tự tạo cộng số câu chính. Tổng tối đa là 24.');
+  return;
+ }
+ if(!Number.isInteger(minutes)||minutes<1||minutes>180){
+  alert('Thời gian phải từ 1 đến 180 phút.');
+  return;
+ }
+
+ let mainPool=questions[subject].main;
+ let customPool=questions[subject].custom;
+ if(difficulty!=='all'){
+  mainPool=mainPool.filter(q=>q.d===difficulty);
+  customPool=customPool.filter(q=>q.d===difficulty);
+ }
+ if(main>mainPool.length||custom>customPool.length){
+  alert(`Không đủ câu ở mức độ đã chọn. Kho câu hiện có: ${mainPool.length} câu chính và ${customPool.length} câu tự tạo. Hãy giảm số câu hoặc chọn Hỗn hợp.`);
+  return;
+ }
+
+ clearInterval(examTimers[subject]);
+ const selected=[
+  ...shuffle(mainPool).slice(0,main).map(q=>({...q,source:'Câu chính'})),
+  ...shuffle(customPool).slice(0,custom).map(q=>({...q,source:'Câu tự tạo'}))
+ ];
+ const mixed=shuffle(selected);
+ examData[subject]={
+  questions:mixed,answers:{},finished:false,
+  remaining:minutes*60,total:total
+ };
+ renderExam(subject);
+ startTimer(subject);
+ area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderExam(subject){
+ const data=examData[subject];
+ const area=document.getElementById('exam-area-'+subject);
+ let html=`
+ <div class="panel">
+  <div class="timer" id="timer-${subject}">
+   <span>⏱️ Thời gian còn lại</span>
+   <span id="clock-${subject}">--:--</span>
+  </div>
+  <h2>Đề luyện tập ${subject==='khtn'?'KHTN 6':'Lịch sử 6'}</h2>
+  <p class="muted">Tổng ${data.total} câu · ${data.questions.filter(q=>q.source==='Câu chính').length} câu chính · ${data.questions.filter(q=>q.source==='Câu tự tạo').length} câu tự tạo</p>
+  <div class="progress"><span id="progress-${subject}"></span></div>
+ `;
+ data.questions.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="question-${subject}-${i}">
+   <div class="q-head">
+    <span class="q-number">Câu ${i+1}</span>
+    <span class="q-type">${q.source} · ${q.d==='easy'?'Dễ':q.d==='medium'?'Trung bình':'Khó'}</span>
+   </div>
+   <div class="q-content">${q.q}</div>
+   ${q.o.map((opt,j)=>`
+    <label class="option" id="option-${subject}-${i}-${j}">
+     <input type="radio" name="answer-${subject}-${i}" value="${j}" onchange="saveAnswer('${subject}',${i},${j})">
+     <span>${String.fromCharCode(65+j)}. ${opt}</span>
+    </label>`).join('')}
+   <div class="explanation" id="explain-${subject}-${i}"></div>
+  </div>`;
+ });
+ html+=`
+  <div class="actions">
+   <button class="btn" id="submit-${subject}" onclick="submitExam('${subject}')">Nộp bài và xem kết quả</button>
+   <button class="btn secondary" onclick="createExam('${subject}')">Tạo đề mới</button>
+  </div>
+  <div class="result" id="result-${subject}"></div>
+ </div>`;
+ area.innerHTML=html;
+ updateProgress(subject);
+}
+
+function saveAnswer(subject,index,value){
+ if(!examData[subject]||examData[subject].finished)return;
+ examData[subject].answers[index]=value;
+ updateProgress(subject);
+}
+
+function updateProgress(subject){
+ const data=examData[subject];
+ if(!data)return;
+ const done=Object.keys(data.answers).length;
+ const bar=document.getElementById('progress-'+subject);
+ if(bar)bar.style.width=(done/data.total*100)+'%';
+}
+
+function startTimer(subject){
+ const data=examData[subject];
+ updateClock(subject);
+ examTimers[subject]=setInterval(()=>{
+  if(!examData[subject]||examData[subject].finished){
+   clearInterval(examTimers[subject]);return;
+  }
+  data.remaining--;
+  updateClock(subject);
+  if(data.remaining<=0){
+   clearInterval(examTimers[subject]);
+   submitExam(subject,true);
+  }
+ },1000);
+}
+
+function updateClock(subject){
+ const data=examData[subject];
+ if(!data)return;
+ const m=Math.floor(data.remaining/60);
+ const s=data.remaining%60;
+ const clock=document.getElementById('clock-'+subject);
+ const timer=document.getElementById('timer-'+subject);
+ if(clock)clock.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ if(timer&&data.remaining<=60)timer.classList.add('warning');
+}
+
+function submitExam(subject,auto=false){
+ const data=examData[subject];
+ if(!data||data.finished)return;
+ if(!auto&&!confirm('Bạn chắc chắn muốn nộp bài?'))return;
+ data.finished=true;
+ clearInterval(examTimers[subject]);
+
+ let correct=0;
+ data.questions.forEach((q,i)=>{
+  const selected=data.answers[i];
+  if(selected===q.a)correct++;
+  q.o.forEach((_,j)=>{
+   const option=document.getElementById(`option-${subject}-${i}-${j}`);
+   const radio=option.querySelector('input');
+   radio.disabled=true;
+   if(j===q.a)option.classList.add('correct');
+   else if(j===selected)option.classList.add('wrong');
+  });
+  const explanation=document.getElementById(`explain-${subject}-${i}`);
+  explanation.classList.add('show');
+  explanation.innerHTML=`<b>${selected===undefined?'Chưa trả lời':selected===q.a?'✓ Chính xác':'✗ Chưa chính xác'}.</b> Đáp án: <b>${String.fromCharCode(65+q.a)}</b>. ${q.e}`;
+ });
+ const percent=Math.round(correct/data.total*100);
+ const result=document.getElementById('result-'+subject);
+ result.classList.add('show');
+ result.innerHTML=`
+  <div style="font-size:30px">🏆</div>
+  <h2>Đã hoàn thành bài thi!</h2>
+  <div class="score">${correct}/${data.total}</div>
+  <p>Bạn trả lời đúng ${percent}% số câu.</p>
+  <p>${auto?'Hết thời gian làm bài. ':' '}${percent>=80?'Rất tốt! Hãy tiếp tục phát huy.':percent>=50?'Bạn đã nắm được một phần kiến thức. Hãy ôn lại các câu sai nhé.':'Đừng nản lòng! Hãy xem giải thích và luyện tập thêm.'}</p>
+  <button class="btn" onclick="createExam('${subject}')">Làm đề mới</button>
+ `;
+ document.getElementById('submit-'+subject).disabled=true;
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function renderPractice(subject){
+ const area=document.getElementById('practice-'+subject);
+ area.innerHTML=practiceQuestions[subject].map((q,i)=>`
+ <div class="question">
+  <div class="q-number">Câu ${i+1}</div>
+  <div class="q-content">${q.q}</div>
+  ${q.o.map((o,j)=>`
+   <label class="option">
+    <input type="radio" name="practice-${subject}-${i}" value="${j}">
+    <span>${String.fromCharCode(65+j)}. ${o}</span>
+   </label>`).join('')}
+ </div>`).join('');
+}
+
+function gradePractice(subject){
+ let correct=0;
+ const qs=practiceQuestions[subject];
+ qs.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="practice-${subject}-${i}"]:checked`);
+  if(chosen&&Number(chosen.value)===q.a)correct++;
+ });
+ const result=document.getElementById('practice-result-'+subject);
+ result.style.display='block';
+ result.innerHTML=`Bạn trả lời đúng <b>${correct}/${qs.length}</b> câu. ${correct===qs.length?'Xuất sắc!': 'Hãy xem lại kiến thức và thử lại nhé!'}`;
+}
+
+function resetPractice(subject){
+ renderPractice(subject);
+ const result=document.getElementById('practice-result-'+subject);
+ result.style.display='none';
+}
+
+renderPractice('khtn');
+renderPractice('history');
+updateConfig('khtn');
+updateConfig('history');
+</script>
+</body>
+</html>
